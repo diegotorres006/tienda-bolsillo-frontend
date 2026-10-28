@@ -1,0 +1,1126 @@
+/* ============================================================
+   TIENDA BOLSILLO — LANDING PAGE CSS (v2 Minimalista)
+   Estilos aislados bajo .landing-root para no interferir
+   con el design system oscuro del portal administrativo.
+   
+   ★ Colores corporativos: Rojo Ferrari #CC0000 | Blanco #FFFFFF
+   ★ Filosofía: Minimalista — rojo solo como acento, mucho blanco
+   ★ Responsive: Mobile-first (360 → 480 → 768 → 1024)
+   
+   Para cambiar colores de TODA la página, edita solo las 
+   variables bajo "Design Tokens" (líneas ~25-46).
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
+/* ── Reset & Base ── */
+.landing-root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.landing-root *,
+.landing-root *::before,
+.landing-root *::after {
+  box-sizing: border-box;
+}
+
+/* ── Design Tokens ──
+   ★ Cambia estos valores para reestilizar TODA la página ★ */
+.landing-root {
+  --lp-red: #CC0000;
+  --lp-red-light: #E53333;
+  --lp-red-dark: #990000;
+  --lp-red-deep: #7B1F1F;
+  --lp-white: #FFFFFF;
+  --lp-gray-50: #F9FAFB;
+  --lp-gray-100: #F3F4F6;
+  --lp-gray-200: #E5E7EB;
+  --lp-gray-300: #D1D5DB;
+  --lp-gray-500: #6B7280;
+  --lp-gray-700: #374151;
+  --lp-gray-900: #111827;
+  --lp-green: #16A34A;
+  --lp-radius-sm: 6px;
+  --lp-radius-md: 12px;
+  --lp-radius-lg: 20px;
+  --lp-radius-xl: 32px;
+  --lp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --lp-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --lp-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.10);
+}
+
+/* ── Container ── */
+.lp-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   1. HEADER / NAVBAR
+   ============================================================ */
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--lp-gray-200);
+  box-shadow: var(--lp-shadow-sm);
+}
+
+.lp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 96px;
+}
+
+.lp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.lp-logo-wrap {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.lp-logo-wrap:hover {
+  transform: scale(1.04);
+}
+
+.lp-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lp-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--lp-red);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.lp-brand-tagline {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--lp-gray-500);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.lp-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lp-btn-portal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  background: var(--lp-red);
+  color: var(--lp-white);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(204, 0, 0, 0.25);
+  letter-spacing: 0.2px;
+}
+
+.lp-btn-portal:hover {
+  background: var(--lp-red-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(204, 0, 0, 0.35);
+}
+
+.lp-btn-portal:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   2. HERO BANNER — Solo texto centrado con fondo
+   ============================================================ */
+.lp-hero {
+  background: var(--lp-white);
+  padding: 48px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.lp-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.88);
+  pointer-events: none;
+}
+
+.lp-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--lp-gray-200);
+}
+
+/* Layout centrado */
+.lp-hero-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.lp-hero-text {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 600px;
+}
+
+.lp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--lp-gray-50);
+  border: 1px solid var(--lp-gray-200);
+  color: var(--lp-red);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  letter-spacing: 0.3px;
+  animation: lp-fade-up 0.6s ease forwards;
+}
+
+.lp-hero-title {
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 900;
+  color: var(--lp-red);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+  animation: lp-fade-up 0.7s ease 0.1s both;
+}
+
+.lp-hero-title span {
+  color: var(--lp-red);
+}
+
+.lp-hero-subtitle {
+  font-size: clamp(15px, 1.8vw, 18px);
+  color: var(--lp-gray-700);
+  max-width: 480px;
+  margin: 0 0 28px;
+  font-weight: 400;
+  line-height: 1.6;
+  animation: lp-fade-up 0.7s ease 0.2s both;
+}
+
+.lp-promo-box {
+  display: inline-block;
+  background: var(--lp-white);
+  border: 2px solid var(--lp-red);
+  border-radius: var(--lp-radius-lg);
+  padding: 24px 32px;
+  max-width: 480px;
+  color: var(--lp-gray-900);
+  box-shadow: var(--lp-shadow-md);
+  position: relative;
+  overflow: hidden;
+  animation: lp-fade-up 0.8s ease 0.3s both;
+}
+
+.lp-promo-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--lp-red);
+  margin-bottom: 8px;
+}
+
+.lp-promo-main {
+  font-size: clamp(17px, 2.5vw, 22px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 6px;
+  color: var(--lp-gray-900);
+}
+
+.lp-promo-sub {
+  font-size: 13px;
+  color: var(--lp-gray-500);
+  font-weight: 400;
+}
+
+/* CTA Button del Hero */
+.lp-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 14px 32px;
+  background: var(--lp-red);
+  color: var(--lp-white);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(204, 0, 0, 0.25);
+  animation: lp-fade-up 0.9s ease 0.4s both;
+}
+
+.lp-hero-cta:hover {
+  background: var(--lp-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(204, 0, 0, 0.35);
+}
+
+.lp-hero-cta:active {
+  transform: translateY(0);
+}
+
+
+
+/* ============================================================
+   3. SECCIÓN MI NEGOCIO — PRICING (Minimalista)
+   ============================================================ */
+.lp-pricing {
+  padding: 80px 0;
+  background: var(--lp-gray-50);
+}
+
+.lp-section-label {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lp-red);
+  margin-bottom: 12px;
+}
+
+.lp-section-title {
+  text-align: center;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  color: var(--lp-gray-900);
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.lp-section-desc {
+  text-align: center;
+  color: var(--lp-gray-500);
+  font-size: 16px;
+  max-width: 480px;
+  margin: 0 auto 48px;
+}
+
+.lp-pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Card base */
+.lp-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--lp-radius-lg);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lp-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Premium card — Minimalista: fondo blanco + borde rojo */
+.lp-card-premium {
+  background: var(--lp-white);
+  color: var(--lp-gray-900);
+  border: 2px solid var(--lp-red);
+  box-shadow: var(--lp-shadow-md);
+}
+
+.lp-card-premium:hover {
+  box-shadow: 0 12px 36px rgba(204, 0, 0, 0.12);
+}
+
+/* Free card */
+.lp-card-free {
+  background: var(--lp-white);
+  border: 2px solid var(--lp-gray-200);
+  box-shadow: var(--lp-shadow-sm);
+  color: var(--lp-gray-900);
+}
+
+.lp-card-free:hover {
+  box-shadow: var(--lp-shadow-md);
+  border-color: var(--lp-gray-300);
+}
+
+/* Card header */
+.lp-card-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+
+.lp-card-premium .lp-card-badge {
+  background: rgba(204, 0, 0, 0.08);
+  color: var(--lp-red);
+}
+
+.lp-card-free .lp-card-badge {
+  background: var(--lp-gray-100);
+  color: var(--lp-gray-700);
+}
+
+.lp-card-title {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 4px;
+}
+
+.lp-card-premium .lp-card-title {
+  color: var(--lp-red);
+}
+
+.lp-card-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 24px;
+  color: var(--lp-gray-500);
+}
+
+/* Pricing list */
+.lp-price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-price-item {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.lp-price-amount {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--lp-gray-900);
+}
+
+.lp-price-period {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--lp-gray-500);
+}
+
+.lp-card-divider {
+  border: none;
+  border-top: 1px solid var(--lp-gray-200);
+  margin: 24px 0;
+}
+
+.lp-card-free .lp-card-divider {
+  border-top-color: var(--lp-gray-200);
+}
+
+/* Feature list */
+.lp-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.lp-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--lp-gray-700);
+}
+
+.lp-feature-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(204, 0, 0, 0.08);
+}
+
+.lp-btn-cta {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.2px;
+}
+
+.lp-btn-cta-white {
+  background: var(--lp-red);
+  color: var(--lp-white);
+  box-shadow: 0 2px 10px rgba(204, 0, 0, 0.20);
+}
+
+.lp-btn-cta-white:hover {
+  background: var(--lp-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(204, 0, 0, 0.30);
+}
+
+.lp-btn-cta-red {
+  background: var(--lp-white);
+  color: var(--lp-red);
+  border: 2px solid var(--lp-red);
+  box-shadow: none;
+}
+
+.lp-btn-cta-red:hover {
+  background: rgba(204, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+.lp-btn-cta-red:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   4. TABLA COMPARATIVA
+   ============================================================ */
+.lp-compare {
+  padding: 80px 0;
+  background: var(--lp-white);
+}
+
+.lp-table-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--lp-white);
+  border-radius: var(--lp-radius-lg);
+  border: 1px solid var(--lp-gray-200);
+  box-shadow: var(--lp-shadow-sm);
+  overflow: hidden;
+}
+
+.lp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lp-table thead th {
+  padding: 18px 24px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--lp-gray-50);
+  border-bottom: 1px solid var(--lp-gray-200);
+  color: var(--lp-gray-500);
+}
+
+.lp-table thead th:first-child {
+  width: 42%;
+  color: var(--lp-gray-900);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lp-table thead th:not(:first-child) {
+  text-align: center;
+  width: 29%;
+}
+
+.lp-th-premium {
+  color: var(--lp-red) !important;
+}
+
+.lp-table tbody td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--lp-gray-200);
+  font-size: 14px;
+  color: var(--lp-gray-700);
+}
+
+.lp-table tbody tr:nth-child(even) {
+  background: var(--lp-gray-50);
+}
+
+.lp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lp-table tbody tr:hover td {
+  background: var(--lp-gray-50);
+  transition: background 0.15s ease;
+}
+
+.lp-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--lp-gray-900);
+}
+
+.lp-table tbody td:not(:first-child) {
+  text-align: center;
+}
+
+.lp-icon-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.10);
+  margin: 0 auto;
+}
+
+.lp-icon-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(204, 0, 0, 0.08);
+  margin: 0 auto;
+}
+
+.lp-table-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lp-gray-700);
+}
+
+/* ============================================================
+   5. FORMULARIO DE CONTACTO — Minimalista (fondo claro)
+   ============================================================ */
+.lp-footer-form {
+  background: var(--lp-gray-50);
+  padding: 80px 0 64px;
+  position: relative;
+  border-top: 1px solid var(--lp-gray-200);
+}
+
+.lp-form-title {
+  text-align: center;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 900;
+  color: var(--lp-gray-900);
+  margin-bottom: 8px;
+  letter-spacing: -0.8px;
+}
+
+.lp-form-subtitle {
+  text-align: center;
+  color: var(--lp-gray-500);
+  font-size: 15px;
+  margin-bottom: 40px;
+}
+
+.lp-form-card {
+  background: var(--lp-white);
+  border: 1px solid var(--lp-gray-200);
+  border-radius: var(--lp-radius-lg);
+  padding: 40px 36px;
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--lp-shadow-sm);
+}
+
+.lp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lp-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.lp-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--lp-white);
+  border: 1.5px solid var(--lp-gray-300);
+  border-radius: var(--lp-radius-md);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--lp-gray-900);
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.lp-input::placeholder {
+  color: var(--lp-gray-500);
+  font-weight: 400;
+}
+
+.lp-input:focus {
+  border-color: var(--lp-red);
+  box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.08);
+}
+
+select.lp-input {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 42px;
+}
+
+.lp-btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--lp-red);
+  color: var(--lp-white);
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 10px rgba(204, 0, 0, 0.20);
+  letter-spacing: 0.3px;
+  margin-top: 8px;
+}
+
+.lp-btn-submit:hover {
+  background: var(--lp-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(204, 0, 0, 0.30);
+}
+
+.lp-btn-submit:active {
+  transform: translateY(0);
+}
+
+/* WhatsApp link */
+.lp-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: var(--lp-white);
+  border: 1.5px solid var(--lp-gray-200);
+  border-radius: 50%;
+  color: var(--lp-gray-900);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+
+.lp-whatsapp:hover {
+  border-color: #25D366;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.15);
+  transform: translateY(-2px);
+}
+
+.lp-mobile-scroll-hint {
+  display: none;
+  text-align: center;
+  font-size: 12px;
+  color: var(--lp-gray-500);
+  margin-bottom: 12px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .lp-mobile-scroll-hint {
+    display: block;
+  }
+}
+
+/* ============================================================
+   6. PIE DE PÁGINA — Links legales
+   ============================================================ */
+.lp-footer-legal {
+  background: var(--lp-gray-900);
+  border-top: none;
+  padding: 32px 24px;
+}
+
+.lp-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+
+.lp-footer-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lp-white);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lp-footer-link:hover {
+  color: var(--lp-red);
+}
+
+.lp-footer-separator {
+  color: var(--lp-gray-400);
+  font-size: 16px;
+}
+
+.lp-footer-email {
+  text-align: center;
+  font-size: 13px;
+  color: var(--lp-white);
+  margin-bottom: 8px;
+}
+
+.lp-footer-email a {
+  color: var(--lp-white);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lp-footer-email a:hover {
+  text-decoration: underline;
+}
+
+.lp-footer-copy {
+  text-align: center;
+  font-size: 12px;
+  color: var(--lp-gray-300);
+}
+
+/* ============================================================
+   ANIMATIONS — Solo fade-up sutil, sin loops pesados
+   ============================================================ */
+@keyframes lp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lp-promo-box {
+  animation: lp-fade-up 0.8s ease 0.3s both;
+}
+
+@keyframes lp-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes lp-glow-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 0.7;
+  }
+}
+
+
+
+/* ============================================================
+   RESPONSIVE — Mobile-First
+   Prioridad: Teléfono → Tablet → Desktop
+   ============================================================ */
+
+/* ── Tablets y pantallas medianas ── */
+@media (max-width: 1024px) {
+  .lp-hero {
+    padding: 56px 0 48px;
+  }
+
+  .lp-hero-inner {
+    gap: 32px;
+  }
+
+  .lp-pricing,
+  .lp-compare {
+    padding: 64px 0;
+  }
+}
+
+/* ── Teléfonos grandes / tablets chicas ── */
+@media (max-width: 768px) {
+  .lp-nav {
+    height: 56px;
+  }
+
+  .lp-brand-name {
+    font-size: 18px;
+  }
+
+  .lp-brand-tagline {
+    font-size: 9px;
+  }
+
+  .lp-logo-wrap {
+    width: 36px;
+    height: 36px;
+  }
+
+  .lp-btn-portal {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .lp-nav-right .lp-btn-portal span {
+    display: none;
+  }
+
+  .lp-hero {
+    padding: 40px 0 32px;
+  }
+
+  .lp-hero-inner {
+    gap: 24px;
+    text-align: center;
+  }
+
+  .lp-hero-text {
+    text-align: center;
+  }
+
+
+  .lp-pricing,
+  .lp-compare {
+    padding: 48px 0;
+  }
+
+  .lp-section-title {
+    font-size: 26px;
+  }
+
+  .lp-section-desc {
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  .lp-pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    gap: 16px;
+  }
+
+  .lp-card {
+    padding: 28px 24px;
+  }
+
+  .lp-card-title {
+    font-size: 26px;
+  }
+
+  .lp-price-amount {
+    font-size: 22px;
+  }
+
+  .lp-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-form-card {
+    padding: 28px 20px;
+  }
+
+  .lp-form-title {
+    font-size: 22px;
+  }
+
+  .lp-footer-form {
+    padding: 48px 0 40px;
+  }
+
+  .lp-table thead th,
+  .lp-table tbody td {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .lp-table thead th:first-child {
+    font-size: 13px;
+  }
+
+  .lp-footer-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lp-footer-separator {
+    display: none;
+  }
+}
+
+/* ── Teléfonos medianos ── */
+@media (max-width: 480px) {
+  .lp-container {
+    padding: 0 16px;
+  }
+
+  .lp-hero-title {
+    font-size: 24px;
+  }
+
+  .lp-hero-subtitle {
+    font-size: 14px;
+  }
+
+  .lp-promo-box {
+    padding: 20px 16px;
+  }
+
+  .lp-promo-main {
+    font-size: 16px;
+  }
+
+  .lp-card {
+    padding: 24px 20px;
+  }
+
+  .lp-card-title {
+    font-size: 24px;
+  }
+
+  .lp-btn-cta {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .lp-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lp-table {
+    min-width: 480px;
+  }
+
+  .lp-form-card {
+    padding: 24px 16px;
+  }
+
+  .lp-input {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  .lp-btn-submit {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* ── Teléfonos pequeños (320-360px) ── */
+@media (max-width: 360px) {
+  .lp-brand-name {
+    font-size: 16px;
+  }
+
+  .lp-hero-title {
+    font-size: 22px;
+  }
+
+  .lp-section-title {
+    font-size: 22px;
+  }
+
+  .lp-card-title {
+    font-size: 22px;
+  }
+
+  .lp-promo-main {
+    font-size: 15px;
+  }
+}

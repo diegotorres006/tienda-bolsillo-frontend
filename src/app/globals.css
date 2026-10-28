@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   TIENDA BOLSILLO — ADMIN PORTAL
+   Design System Tokens — Dark Mode First
+   ============================================================ */
+:root {
+  /* Background Layers */
+  --color-bg-base:     #0F1117;
+  --color-bg-surface:  #1A1D27;
+  --color-bg-elevated: #242736;
+  --color-bg-hover:    #2E3347;
+
+  /* Brand */
+  --color-brand:       #6C63FF;
+  --color-brand-light: #8B85FF;
+  --color-brand-dark:  #5046E5;
+  --color-brand-glow:  rgba(108, 99, 255, 0.25);
+
+  /* Semantic Colors */
+  --color-success:     #22C55E;
+  --color-success-bg:  rgba(34, 197, 94, 0.12);
+  --color-warning:     #F59E0B;
+  --color-warning-bg:  rgba(245, 158, 11, 0.12);
+  --color-danger:      #EF4444;
+  --color-danger-bg:   rgba(239, 68, 68, 0.12);
+  --color-info:        #38BDF8;
+  --color-info-bg:     rgba(56, 189, 248, 0.12);
+
+  /* Text */
+  --color-text-primary:   #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted:     #94A3B8;
+  --color-text-disabled:  #475569;
+
+  /* Borders */
+  --color-border:         #2E3347;
+  --color-border-subtle:  #1E2235;
+  --color-border-focus:   #6C63FF;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
+  --shadow-brand: 0 0 20px rgba(108, 99, 255, 0.3);
+
+  /* Radii */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+
+  /* Logo / identity (usados en Sidebar y Login) */
+  --logo-gradient:     linear-gradient(135deg, #6C63FF, #38BDF8);
+  --nav-active-bg:     linear-gradient(135deg, rgba(108,99,255,0.25), rgba(56,189,248,0.1));
+  --nav-active-border: rgba(108,99,255,0.3);
+
+  /* Gradient bg (página de login) */
+  --gradient-bg-from: #0F1117;
+  --gradient-bg-mid:  #1a1040;
+  --gradient-bg-to:   #0F1117;
+}
+
+/* ============================================================
+   TEMA — TIENDA BOLSILLO LIGHT (blanco + rojo Ferrari)
+   Se aplica cuando ThemeContext pone data-theme="brand-light"
+   en <html>. También funciona como fallback CSS puro.
+   ============================================================ */
+[data-theme="brand-light"] {
+  /* Backgrounds */
+  --color-bg-base:     #FFFFFF;
+  --color-bg-surface:  #F7F7F7;
+  --color-bg-elevated: #EFEFEF;
+  --color-bg-hover:    #FFE5E5;
+
+  /* Brand — Rojo Ferrari */
+  --color-brand:       #CC0000;
+  --color-brand-light: #E53333;
+  --color-brand-dark:  #990000;
+  --color-brand-glow:  rgba(204, 0, 0, 0.18);
+
+  /* Semantic */
+  --color-success:    #16A34A;
+  --color-success-bg: rgba(22, 163, 74, 0.10);
+  --color-warning:    #D97706;
+  --color-warning-bg: rgba(217, 119, 6, 0.10);
+  --color-danger:     #CC0000;
+  --color-danger-bg:  rgba(204, 0, 0, 0.10);
+  --color-info:       #0284C7;
+  --color-info-bg:    rgba(2, 132, 199, 0.10);
+
+  /* Text */
+  --color-text-primary:   #111111;
+  --color-text-secondary: #333333;
+  --color-text-muted:     #666666;
+  --color-text-disabled:  #AAAAAA;
+
+  /* Borders */
+  --color-border:        #DDDDDD;
+  --color-border-subtle: #EEEEEE;
+  --color-border-focus:  #CC0000;
+
+  /* Shadows (suaves en tema claro) */
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:    0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg:    0 8px 32px rgba(0,0,0,0.14);
+  --shadow-brand: 0 0 20px rgba(204, 0, 0, 0.20);
+
+  /* Identity */
+  --logo-gradient:     linear-gradient(135deg, #CC0000, #FF4444);
+  --nav-active-bg:     linear-gradient(135deg, rgba(204,0,0,0.12), rgba(255,68,68,0.06));
+  --nav-active-border: rgba(204,0,0,0.30);
+
+  /* Gradient bg login */
+  --gradient-bg-from: #FFFFFF;
+  --gradient-bg-mid:  #FFF0F0;
+  --gradient-bg-to:   #FFFFFF;
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   SCROLLBAR CUSTOM
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand); }
+
+html:has(.storefront) { scrollbar-gutter: stable; scrollbar-color: #CC0000 #F9FAFB; }
+html:has(.storefront)::-webkit-scrollbar-track { background: #F9FAFB; }
+html:has(.storefront)::-webkit-scrollbar-thumb { background: #CC0000; }
+html:has(.storefront)::-webkit-scrollbar-thumb:hover { background: #A30000; }
+body:has(.landing-page) { background-color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing-page) { scroll-behavior: auto; }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Glassmorphism card */
+  .glass-card {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Elevated panel */
+  .panel-elevated {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  /* Gradient text brand */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-brand-light), var(--color-info));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Brand glow effect */
+  .brand-glow { box-shadow: var(--shadow-brand); }
+
+  /* Focus ring */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* Table row hover */
+  .table-row-hover:hover {
+    background: var(--color-bg-hover);
+    transition: background var(--transition-fast);
+  }
+
+  /* Section divider */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 1.5rem 0;
+  }
+
+  /* Animated gradient background (usa variables de tema) */
+  .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      var(--gradient-bg-from) 0%,
+      var(--gradient-bg-mid)  50%,
+      var(--gradient-bg-to)   100%
+    );
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Pulse dot */
+  .pulse-dot {
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* Fade in */
+  .fade-in {
+    animation: fadeIn var(--transition-base) ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Slide in from left */
+  .slide-in-left {
+    animation: slideInLeft var(--transition-slow) ease forwards;
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Skeleton loader shimmer */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-bg-elevated) 25%,
+      var(--color-bg-hover) 50%,
+      var(--color-bg-elevated) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Spin animation for refresh */
+  .animate-spin-slow {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* ============================================================
+   REACT-GRID-LAYOUT — Style overrides para el Design System
+   ============================================================ */
+
+/* Placeholder (ghost) mientras arrastras */
+.react-grid-item.react-grid-placeholder {
+  background: rgba(108, 99, 255, 0.18) !important;
+  border: 2px dashed rgba(108, 99, 255, 0.5) !important;
+  border-radius: var(--radius-lg) !important;
+  opacity: 1 !important;
+  transition: all 150ms ease !important;
+}
+
+/* Item en proceso de drag */
+.react-grid-item.react-draggable-dragging {
+  z-index: 100;
+  opacity: 0.92;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(108, 99, 255, 0.4) !important;
+  transform: scale(1.02) !important;
+  cursor: grabbing !important;
+  transition: box-shadow 150ms ease, opacity 150ms ease !important;
+}
+
+/* Resize handle en esquina inferior derecha */
+.react-resizable-handle {
+  position: absolute !important;
+  bottom: 4px !important;
+  right: 4px !important;
+  width: 16px !important;
+  height: 16px !important;
+  cursor: se-resize !important;
+  opacity: 0;
+  transition: opacity 200ms ease !important;
+}
+
+.widget-wrapper:hover .react-resizable-handle {
+  opacity: 1;
+}
+
+/* Icono de resize personalizado */
+.react-resizable-handle::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  width: 12px !important;
+  height: 12px !important;
+  border-bottom: 2px solid rgba(108, 99, 255, 0.7) !important;
+  border-right: 2px solid rgba(108, 99, 255, 0.7) !important;
+  border-radius: 0 0 3px 0 !important;
+  background: transparent !important;
+}
+
+/* Canvas del grid cuando el modo edición está activo */
+.grid-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+/* Smooth transition de items cuando NO se están arrastrando */
+.react-grid-item {
+  transition: transform 200ms ease, opacity 200ms ease !important;
+}
+
+.react-grid-item.react-draggable-dragging,
+.react-grid-item.resizing {
+  transition: none !important;
+}
+

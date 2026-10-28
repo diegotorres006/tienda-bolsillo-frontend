@@ -1,0 +1,82 @@
+name: CI y entrega web
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validar y compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api.tiendabolsillo.com' }}
+      NEXT_PUBLIC_PLAN_ANUAL_ID: ${{ vars.NEXT_PUBLIC_PLAN_ANUAL_ID }}
+      NEXT_PUBLIC_PLAN_SEMESTRAL_ID: ${{ vars.NEXT_PUBLIC_PLAN_SEMESTRAL_ID }}
+      NEXT_PUBLIC_PLAN_MENSUAL_ID: ${{ vars.NEXT_PUBLIC_PLAN_MENSUAL_ID }}
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Instalar Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Instalar pnpm del proyecto
+        uses: pnpm/action-setup@f520eceda224fe1a4aed5a2a27a194379a409996 # v6
+        with:
+          run_install: false
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+      - name: Revisar código
+        run: pnpm lint
+      - name: Ejecutar pruebas
+        run: pnpm test
+      - name: Revisar tipos
+        run: pnpm typecheck
+      - name: Compilar web estática
+        run: pnpm build
+      - name: Empaquetar web
+        working-directory: out
+        run: zip -r ../tienda-bolsillo-web.zip .
+      - name: Guardar paquete
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tienda-bolsillo-web
+          path: tienda-bolsillo-web.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publicar paquete de versión
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar paquete validado
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: tienda-bolsillo-web
+      - name: Crear entrega en GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$RELEASE_TAG" tienda-bolsillo-web.zip --verify-tag --generate-notes

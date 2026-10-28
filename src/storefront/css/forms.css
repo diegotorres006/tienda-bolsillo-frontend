@@ -1,0 +1,321 @@
+/* Formularios, adjuntos y estados de validación. El orden de carga se define en stylesheets.ts. */
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 16px;
+  width: 100%;
+  font-size: 1.125rem;
+}
+.section-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--mint);
+  color: var(--green-ink);
+  border-radius: 6px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+.section-mark .icon {
+  width: 20px;
+  height: 20px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+.fields.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.field {
+  min-width: 0;
+}
+.field.full {
+  grid-column: 1/-1;
+}
+.field > label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.field input:not([type="checkbox"]):not([type="file"]),
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+}
+.field input:disabled,
+.field select:disabled {
+  background: var(--surface);
+  color: var(--muted);
+}
+.field [aria-invalid="true"] {
+  border-color: var(--action) !important;
+}
+.field .help {
+  margin-top: 6px;
+}
+.input-with-action {
+  position: relative;
+}
+.input-with-action input {
+  padding-right: 52px !important;
+}
+.input-with-action > button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  min-height: 44px;
+  width: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: 5px;
+}
+.checkbox-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 8px 0;
+  min-height: 44px;
+}
+.checkbox-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+  margin: 3px 0 0;
+  flex: none;
+}
+.checkbox-row label {
+  min-width: 0;
+}
+.checkbox-row .text-link {
+  min-height: 0;
+  display: inline;
+  padding: 0;
+}
+.consents {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.upload-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+.upload-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 144px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.upload-box:focus-within {
+  outline: 3px solid var(--green-ink);
+  outline-offset: 3px;
+}
+.upload-box input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.upload-box .icon {
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+}
+.upload-box.has-file {
+  background: var(--surface);
+  min-height: 144px;
+}
+.upload-box img {
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+}
+.upload-box .pdf-preview {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  pointer-events: none;
+}
+.upload-box .pdf-open {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.upload-box.has-file > span {
+  font-size: 0.875rem;
+}
+.upload-box button {
+  position: relative;
+  z-index: 1;
+}
+.upload-field .text-link {
+  font-size: 0.875rem;
+}
+.upload-field .help {
+  margin-top: 6px;
+}
+.identity-uploads .upload-label {
+  min-height: 3rem;
+}
+.identity-uploads .upload-box,
+.identity-uploads .upload-box.has-file {
+  height: 18rem;
+  min-height: 18rem;
+  overflow: auto;
+}
+.identity-uploads .upload-box .pdf-preview {
+  height: 100px;
+  flex: none;
+}
+.identity-uploads .upload-box img {
+  max-height: 100px;
+}
+.file-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+}
+.upload-field.wide .upload-box {
+  min-height: 100px;
+}
+.request-summary {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 12px 24px;
+}
+.request-summary dt {
+  color: var(--muted);
+}
+.request-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.table-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 24px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.table-toolbar .field {
+  max-width: 360px;
+  flex: 1 1 220px;
+}
+.table-wrap {
+  max-width: 100%;
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+th {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 600;
+  background: var(--surface);
+}
+th button {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+}
+td:first-child,
+th:first-child {
+  padding-left: 0;
+}
+td:last-child,
+th:last-child {
+  padding-right: 0;
+}
+td .text-link {
+  min-height: 32px;
+}
+.event-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.event-list li {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.event-list p {
+  margin-top: 4px;
+}
+.review-options {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 24px;
+}
+.review-options .actions {
+  margin: 20px 0;
+}
+.font-preview {
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 32px 0;
+  max-width: 700px;
+}
+.font-preview p {
+  margin-top: 12px;
+}

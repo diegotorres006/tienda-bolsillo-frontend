@@ -1,0 +1,348 @@
+/* Adaptaciones generales por tamaño de pantalla y movimiento reducido. El orden de carga se define en stylesheets.ts. */
+
+@media (min-width: 1100px) {
+  .identity-layout {
+    max-width: 1280px;
+    grid-template-columns: 208px minmax(0, 820px);
+  }
+}
+@media (max-width: 1099px) {
+  html {
+    scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .app-layout {
+    display: block;
+    padding: 40px;
+    max-width: 1000px;
+  }
+  .app-layout,
+  .identity-layout {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+  .side-nav {
+    display: none;
+  }
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    background: #252525;
+    color: white;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    gap: 8px;
+  }
+  .bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 4px;
+    min-width: 44px;
+    min-height: 56px;
+    flex: 1;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.75rem;
+  }
+  .bottom-nav a[aria-current="page"] {
+    background: #fff0ef;
+    color: var(--action-hover);
+  }
+  .bottom-nav a small {
+    font-size: 0.6875rem;
+    color: #ddd;
+  }
+  .bottom-nav .icon {
+    width: 22px;
+    height: 22px;
+  }
+  .form-layout {
+    display: block;
+    max-width: 840px;
+    padding: 40px;
+  }
+  .identity-layout {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+  .form-guide {
+    display: none;
+  }
+  .profile-settings {
+    gap: 32px;
+  }
+  .header {
+    padding: 20px 40px;
+  }
+  .fields.three {
+    gap: 20px 16px;
+  }
+  #toast:not(:empty) {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  body:not(:has(.bottom-nav)) #toast:not(:empty) {
+    bottom: 24px;
+  }
+}
+@media (max-width: 639px) {
+  h1 {
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .header {
+    padding: 16px 24px;
+    min-height: 76px;
+    gap: 16px;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .header-actions .text-link {
+    font-size: 0.875rem;
+  }
+  .wordmark {
+    font-size: 1.2rem;
+  }
+  .public-content {
+    padding: 32px 24px;
+  }
+  .choices {
+    grid-template-columns: 1fr;
+    margin: 28px 0 20px;
+    gap: 20px;
+  }
+  .choice {
+    padding: 24px;
+  }
+  .app-layout,
+  .container,
+  .form-layout {
+    padding: 28px 24px;
+  }
+  .app-layout,
+  .identity-layout {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+  .page-heading {
+    margin-bottom: 24px;
+  }
+  .page-heading h1 + p {
+    margin-top: 10px;
+  }
+  .fields,
+  .fields.three {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .field input,
+  .field select,
+  .field textarea,
+  .metric-date-inputs input {
+    font-size: max(1rem, 16px);
+  }
+  .field input:not([type="checkbox"]):not([type="file"]),
+  .field select,
+  .field textarea,
+  .button {
+    min-height: 48px;
+  }
+  .input-with-action > button {
+    top: 2px;
+    right: 2px;
+  }
+  .form-main form {
+    gap: 28px;
+  }
+  .notice {
+    padding: 20px;
+  }
+  .verification-notice {
+    gap: 12px;
+  }
+  .greeting > div,
+  .profile-header > div,
+  .verification-notice > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .profile-header {
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .profile-header .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.6rem;
+    flex: none;
+  }
+  .profile-header h1 {
+    font-size: 1.5rem;
+  }
+  .profile-settings {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .greeting {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .greeting .text-link {
+    font-size: 0.875rem;
+  }
+  .promotion {
+    padding: 24px;
+    min-height: 240px;
+  }
+  .promotion .actions {
+    gap: 12px;
+  }
+  .content-stack {
+    gap: 28px;
+  }
+  .button {
+    padding: 11px 18px;
+  }
+  .actions .button {
+    flex: 1 1 auto;
+  }
+  .upload-grid {
+    gap: 16px;
+  }
+  .upload-box {
+    padding: 16px;
+    min-height: 144px;
+  }
+  .upload-label {
+    min-height: 42px;
+  }
+  .upload-field.wide .upload-label {
+    min-height: 0;
+  }
+  .request-summary {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .request-summary dd {
+    margin-bottom: 12px;
+  }
+  .pending-page {
+    padding: 16px 0 48px;
+  }
+  #dialog-content {
+    padding: 24px;
+  }
+  .dialog-heading h2 {
+    font-size: 1.375rem;
+  }
+  .code-input {
+    font-size: 1.6rem;
+  }
+  .table-wrap table,
+  .table-wrap tbody,
+  .table-wrap tr,
+  .table-wrap td {
+    display: block;
+  }
+  .table-wrap thead {
+    display: none;
+  }
+  .table-wrap tbody tr {
+    padding: 12px 0 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .table-wrap td {
+    border: 0;
+    padding: 8px 0;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .table-wrap td:before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .table-toolbar {
+    align-items: stretch;
+    gap: 16px;
+  }
+  .table-toolbar .field {
+    max-width: none;
+  }
+  .table-sort-mobile {
+    display: block;
+  }
+  .error-summary {
+    padding: 14px 16px;
+  }
+  .profile-header .status {
+    flex-wrap: wrap;
+  }
+  #toast:not(:empty) {
+    left: 16px;
+    max-width: calc(100% - 32px);
+    padding: 14px 18px;
+  }
+  .inline-heading {
+    gap: 12px;
+  }
+}
+@media (min-width: 640px) {
+  .table-sort-mobile {
+    display: none;
+  }
+}
+@media (max-width: 479px) {
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+  .upload-label {
+    min-height: 0;
+  }
+  #dialog-content {
+    padding: 20px;
+  }
+}
+@media (max-width: 359px) {
+  .header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .header .wordmark {
+    font-size: 1.1rem;
+  }
+  .app-layout,
+  .form-layout,
+  .public-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+.wordmark {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.checkbox-row label {
+  padding: 8px 0;
+  margin-top: -8px;
+  min-height: 44px;
+}
+.checkbox-row .text-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

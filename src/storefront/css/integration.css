@@ -1,0 +1,152 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("/storefront/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.storefront {
+  min-height: 100vh;
+  font-size: var(--base);
+}
+.header {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 12px 48px;
+}
+h1,
+h2,
+h3,
+legend {
+  font-family: Montserrat, Roboto, sans-serif;
+}
+.mobile-menu {
+  display: none;
+}
+.mobile-menu .menu-close-icon,
+.mobile-menu[open] .menu-open-icon {
+  display: none;
+}
+.mobile-menu[open] .menu-close-icon {
+  display: inline-flex;
+}
+.mobile-menu > summary {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  list-style: none;
+}
+.mobile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.mobile-menu nav {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.mobile-menu .public-nav {
+  display: grid;
+  gap: 16px;
+}
+.app-layout {
+  display: block;
+  padding: 32px;
+}
+.main {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+.main > form {
+  max-width: 760px;
+}
+.main .page-heading h1 + p,
+.registration-main .page-heading h1 + p {
+  max-width: 44rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.main h1,
+.registration-main h1,
+.account-main h1 {
+  font-weight: 600;
+}
+.flow-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  min-height: 44px;
+  margin-bottom: 12px;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+}
+.wordmark {
+  min-width: 0;
+}
+.wordmark .brand-logo {
+  width: 188px;
+  height: 68px;
+  background: url("/storefront/brand-horizontal.png") center / contain no-repeat;
+}
+.wordmark .brand-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.app-phone-logo {
+  background-image: url("/storefront/brand-square.png");
+}
+@media (max-width: 600px) {
+  .app-layout {
+    padding: 24px 20px;
+  }
+  .header {
+    gap: 12px;
+  }
+  .header > .public-nav,
+  .header > .header-actions {
+    display: none;
+  }
+  .mobile-menu {
+    display: block;
+    position: relative;
+    margin-left: auto;
+  }
+  .mobile-menu > nav {
+    position: absolute;
+    right: 0;
+    min-width: 230px;
+    z-index: 30;
+  }
+}
+@media (max-width: 1099px) {
+  .header {
+    padding-inline: 32px;
+  }
+}
+@media (max-width: 899px) {
+  .header {
+    min-height: 76px;
+    padding-block: 10px;
+  }
+  .wordmark .brand-logo {
+    width: 156px;
+    height: 56px;
+  }
+}
+@media (max-width: 479px) {
+  .header {
+    padding-inline: 20px;
+  }
+}

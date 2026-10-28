@@ -1,0 +1,292 @@
+/* Anchos de lectura distintos para acceso y registro, con los mismos controles. */
+.account-main .page-heading {
+  margin-bottom: 12px;
+}
+.account-main h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.75rem);
+}
+.account-main .page-heading h1 + p {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.account-main form {
+  gap: 16px;
+  margin-block: 20px;
+}
+.account-main .text-link {
+  color: var(--action);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.account-main .text-link:hover {
+  text-decoration: underline;
+}
+.account-main :focus-visible {
+  outline-color: var(--action);
+}
+.access-help {
+  display: flex;
+  justify-content: flex-end;
+}
+.account-main #access-submit {
+  width: 100%;
+}
+.account-main .account-footer {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.account-main #otp-code {
+  max-width: 14rem;
+  min-height: 48px;
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.25em;
+  text-align: center;
+}
+.account-main > p {
+  margin-bottom: 24px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+#registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#registration-form legend {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #202020;
+}
+#registration-form .field > label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #202020;
+  margin-bottom: 6px;
+}
+#registration-form .field input:not([type="checkbox"]) {
+  background: #eee;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+#registration-form .checkbox-row {
+  padding: 0;
+  gap: 11px;
+  align-items: center;
+}
+#registration-form .checkbox-row input {
+  accent-color: #cc0000;
+  border-radius: 0;
+  margin: 0;
+}
+#registration-form .checkbox-row label {
+  font-size: 0.875rem;
+  color: #505050;
+  margin: 0;
+  padding-block: 10px;
+}
+#registration-form .button[type="submit"] {
+  background: #cc0000;
+  border-color: #cc0000;
+  color: #fff;
+  border-radius: 0;
+  padding: 10px 20px;
+}
+#registration-form .button[type="submit"]:hover {
+  background: #a30000;
+}
+/* Ventana emergente de verificación existente, con botones y código funcionales. */
+dialog:has(#otp-form) {
+  width: 435px;
+  border: 1px solid #aaa;
+  border-radius: 0;
+  background: white;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.13);
+}
+dialog:has(#otp-form)::backdrop {
+  background: rgba(0, 0, 0, 0.38);
+}
+dialog:has(#otp-form) #dialog-content {
+  padding: 34px;
+}
+dialog:has(#otp-form) .dialog-heading h2 {
+  font-size: 25px;
+  color: #202020;
+}
+dialog:has(#otp-form) .dialog-body {
+  gap: 15px;
+}
+dialog:has(#otp-form) .code-email {
+  color: #202020;
+  font-size: 14px;
+  text-decoration: underline;
+}
+dialog:has(#otp-form) #otp-form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+dialog:has(#otp-form) #otp-code {
+  border-radius: 0;
+  border: 1px solid var(--border);
+  background: #fff;
+  min-height: 56px;
+  font-size: 27px;
+}
+dialog:has(#otp-form) #verify-code {
+  background: #cc0000;
+  border-color: #cc0000;
+  border-radius: 0;
+  color: white;
+}
+dialog:has(#otp-form) #verify-code:disabled {
+  opacity: 0.55;
+}
+dialog:has(#otp-form) #verify-code:not(:disabled):hover {
+  background: #a30000;
+}
+dialog:has(#otp-form) .dialog-body > .actions {
+  justify-content: space-between;
+}
+@media (max-width: 700px) {
+  dialog:has(#otp-form) #dialog-content {
+    padding: 26px 22px;
+  }
+}
+
+.registration-main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px;
+}
+.registration-main form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.registration-main > p + form {
+  margin-top: 20px;
+}
+.registration-main #flow-review-form {
+  margin-top: 24px;
+}
+.registration-main fieldset > .fields + .help {
+  margin-top: 12px;
+}
+.registration-main .upload-grid:has(> .upload-field:only-child) {
+  max-width: 26rem;
+}
+.tax-form input[name="businessName"],
+.tax-form .activity-trigger {
+  max-width: 30rem;
+}
+.registration-main.account-main {
+  max-width: 720px;
+}
+.public-content.account-main {
+  max-width: 480px;
+}
+.registration-main .stepper {
+  margin: 24px 0;
+}
+.registration-main select[name="bank.bank"],
+.registration-main select[name="bankEditor.bank"] {
+  max-width: 24rem;
+}
+.bank-save-actions {
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.bank-additional-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+.bank-additional-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.bank-additional-heading .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+.email-preview {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.email-preview summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.email-preview p {
+  margin: 12px 0;
+}
+.email-verify-button {
+  background: #0756bf;
+  color: white;
+  border-color: #0756bf;
+}
+.email-verify-button:hover {
+  background: #06459a;
+}
+.location-map-stage {
+  height: min(48vh, 380px);
+  min-height: 240px;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 0;
+}
+.location-map-stage:focus-visible,
+.location-map-stage a:focus-visible {
+  outline: 3px solid var(--green-ink);
+  outline-offset: 2px;
+}
+.location-coordinates {
+  margin-top: 12px;
+}
+.plan-shared-benefits {
+  margin: 28px 0;
+}
+.plan-shared-benefits ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  padding-left: 20px;
+}
+.plan-card .plan-regular-price {
+  font-size: 1.125rem;
+}
+@media (max-width: 639px) {
+  .registration-main {
+    padding: 28px 20px;
+  }
+  .bank-additional-heading {
+    flex-wrap: wrap;
+  }
+  .bank-save-actions > .bank-additional-heading {
+    width: 100%;
+  }
+  .bank-additional-heading .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .preview-edit-actions {
+    flex-direction: column;
+  }
+}
