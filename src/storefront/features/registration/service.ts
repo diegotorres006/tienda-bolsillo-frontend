@@ -113,8 +113,25 @@ export async function resolveCategoryIds(ids: string[] | undefined) {
 }
 
 const parishAliases: Record<string, string> = {
+  "0902": "Alfredo Baquerizo Moreno",
+  "0920": "Yaguachi",
+  "1509": "Carlos J. Arosemena",
+  "1802": "Baños",
   "010107": "Huayna Cápac",
   "010170": "El Valle",
+  "060956": "Bilbao (cab.en Quilluyacu)",
+  "070653": "Tendales (cab.en Puerto Tendales)",
+  "080153": "Coronel Carlos Concha Torres (cab.en Huele)",
+  "080250": "Valdez (limones)",
+  "080358": "San José de Chamanga (cab.en Chamanga)",
+  "100358": "Vacas Galindo (cab.en San Miguel Alto)",
+  "111452": "12 de Diciembre (cab.en Achiotes)",
+  "130658": "Puerto de Cayo",
+  "140450": "Palora (metzera)",
+  "180652": "Yanayacu-mochapata",
+  "190353": "Nankais)",
+  "210350": "Puerto El Carmen del Putumayo",
+  "220150": "El Coca (puerto Francisco de Orellana)",
 };
 function matchesGeo(row: GeoRow, option: Option) {
   return (
@@ -346,7 +363,12 @@ export async function submitIdentityUpdate(ctx: ControllerContext) {
       tax.personType === "Persona natural"
         ? tax.ruc.slice(0, 10)
         : tax.representativeId,
-    pre_razon_social: tax.legalName,
+    pre_razon_social:
+      tax.personType === "Persona natural"
+        ? [tax.firstName, tax.secondName, tax.lastName, tax.maternalName]
+            .filter(Boolean)
+            .join(" ") || tax.legalName
+        : tax.legalName,
     pre_tipo_persona: tax.personType === "Persona natural" ? "N" : "J",
     pre_fecha_inicio_actividad_comercial: tax.activityStart,
     primer_nombre_representante:
@@ -486,12 +508,12 @@ export async function loadStores(ctx: ControllerContext) {
         Math.abs(lng) <= 180
       )
         local.point = { lat, lng };
-      const province = geography.find(
-        (p) => fold(p.name) === fold(address.provincia?.nombre || ""),
-      );
-      const canton = province?.cantons.find(
-        (c) => fold(c.name) === fold(address.canton?.nombre || ""),
-      );
+      const province = address.provincia
+        ? geography.find((p) => matchesGeo(address.provincia!, p))
+        : undefined;
+      const canton = address.canton
+        ? province?.cantons.find((c) => matchesGeo(address.canton!, c))
+        : undefined;
       const parish = address.parroquia
         ? canton?.parishes.find((p) => matchesGeo(address.parroquia!, p))
         : undefined;

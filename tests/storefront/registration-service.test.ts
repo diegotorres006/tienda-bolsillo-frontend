@@ -10,6 +10,11 @@ import {
 import * as registrationService from "../../src/storefront/features/registration/service.ts";
 import { request as requestView } from "../../src/storefront/features/identity/views.ts";
 import { localsStep } from "../../src/storefront/features/registration/locals-view.ts";
+import {
+  institutionType,
+  setInstitutions,
+} from "../../src/storefront/features/banking/institutions.ts";
+import { validateBank } from "../../src/storefront/features/banking/model.ts";
 import { JSDOM } from "jsdom";
 
 function draft() {
@@ -361,4 +366,103 @@ test("identity submission sends multipart documents and only accepts the server 
   assert.equal(payload.cuenta_banco_id, 12);
   assert.equal(payload.pre_tipo_persona, "N");
   assert.equal(payload.pre_ruc, ctx.state().journey.tax.ruc);
+});
+
+test("identity update derives pre_razon_social from natural holder names when legalName is empty", async (t) => {
+  const ctx = draft();
+  ctx.state().journey.tax.personType = "Persona natural";
+  ctx.state().journey.tax.legalName = "";
+  ctx.state().journey.locals[0].serverId = 40;
+  ctx.state().journey.locals[0].addressId = 50;
+  let submitted: FormData | undefined;
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (url: string, options: RequestInit) => {
+      const path = new URL(url).pathname;
+      if (path.startsWith("/api/identity-updates/")) {
+        submitted = options.body as FormData;
+        return Response.json({ id: 10, estado: "PENDIENTE" }, { status: 201 });
+      }
+      return Response.json(
+        catalogs(path) || { id: path.startsWith("/api/addresses/") ? 50 : 40 },
+      );
+    },
+  );
+  await registrationService.submitIdentityUpdate(ctx);
+  const payload = JSON.parse(String(submitted?.get("payload")));
+  assert.equal(payload.pre_razon_social, "Ana Maria Lopez Perez");
+});
+
+test("real server canton and parish aliases resolve and hydrate back to INEC codes", async (t) => {
+  const ctx = draft();
+  const local = ctx.state().journey.locals[0];
+  local.provinceId = "18";
+  local.cantonId = "1802";
+  local.parishId = "180250";
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    const path = new URL(url).pathname;
+    if (path === "/api/ubicaciones/provincias")
+      return Response.json([{ id: 18, nombre: "Tungurahua" }]);
+    if (path === "/api/ubicaciones/provincias/18/cantones")
+      return Response.json([{ id: 180, nombre: "Baños" }]);
+    if (path === "/api/ubicaciones/cantones/180/parroquias")
+      return Response.json([{ id: 1800, nombre: "Baños" }]);
+    if (path === "/api/ubicaciones/provincias/22/cantones")
+      return Response.json([{ id: 220, nombre: "Francisco de Orellana" }]);
+    if (path === "/api/ubicaciones/cantones/220/parroquias")
+      return Response.json([
+        { id: 2200, nombre: "El Coca (puerto Francisco de Orellana)" },
+      ]);
+    if (path === "/api/stores/")
+      return Response.json({ items: [{ id: 401, tipo_local: "MATRIZ" }] });
+    if (path === "/api/addresses/")
+      return Response.json({
+        items: [
+          {
+            id: 501,
+            referencia: "Centro de Baños",
+            latitud: "-1.396",
+            longitud: "-78.424",
+            provincia: { id: 18, nombre: "Tungurahua" },
+            canton: { id: 180, nombre: "Baños" },
+            parroquia: { id: 1800, nombre: "Baños" },
+          },
+        ],
+      });
+    return Response.json(catalogs(path));
+  });
+  const resolved = await registrationService.resolveLocation(local);
+  assert.deepEqual(resolved, {
+    provincia_id: 18,
+    canton_id: 180,
+    parroquia_id: 1800,
+  });
+  await registrationService.loadStores(ctx);
+  assert.equal(ctx.state().journey.locals[0].provinceId, "18");
+  assert.equal(ctx.state().journey.locals[0].cantonId, "1802");
+  assert.equal(ctx.state().journey.locals[0].parishId, "180250");
+});
+
+test("real bank catalog entries with repeated spaces validate and resolve consistently", () => {
+  setInstitutions([
+    {
+      id: 184,
+      nombre_banco: "COOPERATIVA  FORTUNA",
+      tipo_entidad: "COOPERATIVA",
+      estado: "ACTIVO",
+    },
+  ]);
+  assert.equal(institutionType("COOPERATIVA  FORTUNA"), "Cooperativa");
+  assert.equal(institutionType("COOPERATIVA FORTUNA"), "Cooperativa");
+  const errors = validateBank({
+    institutionType: "Cooperativa",
+    bank: "COOPERATIVA FORTUNA",
+    accountType: "Ahorro",
+    accountNumber: "1234567890",
+    holderName: "Juan Torres",
+    holderId: "1723456789",
+    bankCertificate: { name: "cert.pdf", type: "application/pdf", size: 100 },
+  });
+  assert.deepEqual(errors, {});
 });

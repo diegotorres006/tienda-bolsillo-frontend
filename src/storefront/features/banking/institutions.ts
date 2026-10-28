@@ -31,10 +31,20 @@ export function setInstitutions(rows: BankCatalog[]) {
       .map((row) => row.nombre_banco);
 }
 
+const fold = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es")
+    .replace(/\s+/g, " ")
+    .trim();
+
 export function institutionType(name: string | undefined) {
+  const target = fold(name || "");
+  if (!target) return "";
   return (
     institutionGroups.find((group) =>
-      group.names.some((value) => value === name),
+      group.names.some((value) => fold(value) === target),
     )?.type || ""
   );
 }
