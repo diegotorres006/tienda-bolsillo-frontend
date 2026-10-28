@@ -5,7 +5,7 @@ Estado del 28 de octubre de 2026. Complementa las instrucciones de ejecución y 
 ## Funcionalidad incorporada
 
 - Home con logo y colores originales, navegación móvil y hero automático cada dos segundos, sin flechas ni pausa. Respeta movimiento reducido y detiene el avance al interactuar.
-- «Crear mi negocio» abre el registro. «Descarga la app» lleva a la sección móvil. C panel conserva el acceso administrativo en `/login`, discreto junto a Iniciar sesión.
+- «Mi Negocio» y «Crear mi negocio» abren el registro. El navbar público no ofrece inicio de sesión del negocio. «Descarga la app» lleva a la sección móvil. C panel permanece visible en escritorio y dentro del menú desplegable en móvil, con destino `/login`.
 - Dos tarjetas: Free primero y Premium después. Premium muestra $39,99 / año, $24,99 / seis meses (Más popular, con estrella SVG) y $4,99 / mes + IVA. «Compara» agrupa las modalidades y mantiene una sola fila Aplicación.
 - Google Play abre su catálogo genérico. App Store muestra «Próximamente» sin enlace.
 - Contacto tiene cinco campos obligatorios y «Enviar mensaje» abre el correo preparado para revisión y envío desde la aplicación del usuario. No se presenta como un envío confirmado.

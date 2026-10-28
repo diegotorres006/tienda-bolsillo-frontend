@@ -86,7 +86,7 @@ function footer() {
 
 export function web(state: AppState) {
   return `<div class="landing-page">
-    <div class="public-header">${ui.header(state, true, { navigationMarkup: navigation(), showAdminLink: true })}</div>
+    <div class="public-header">${ui.header(state, true, { navigationMarkup: navigation(), showAccountLinks: false, showAdminLink: true })}</div>
     <main id="main-content" tabindex="-1" class="web-main">
       <section class="web-hero" aria-labelledby="web-title">
         <div class="hero-layout">

@@ -276,7 +276,7 @@ test("mobile menu closes after choosing a section, outside click or Escape", (t)
   assert.equal(menu.open, false);
 });
 
-test("C panel sits beside sign-in in the navbar and mobile menu while the footer keeps its links", (t) => {
+test("the public navbar offers registration and C panel without business sign-in", (t) => {
   const { window } = landing(t);
   const doc = window.document;
   assert.equal(
@@ -287,12 +287,22 @@ test("C panel sits beside sign-in in the navbar and mobile menu while the footer
     doc.querySelector(".landing-page")!.textContent!,
     /cpanel\.demo/i,
   );
-  assert.ok(doc.querySelector('.public-header a[href="#acceso"]'));
+  assert.equal(doc.querySelector('.public-header a[href="#acceso"]'), null);
+  assert.doesNotMatch(
+    doc.querySelector(".public-header")!.textContent!,
+    /Iniciar sesión/i,
+  );
+  for (const business of doc.querySelectorAll(
+    ".public-header .public-nav > a:first-child",
+  )) {
+    assert.equal(business.textContent, "Mi Negocio");
+    assert.equal(business.getAttribute("href"), "#registro");
+  }
   const admin = doc.querySelector<HTMLAnchorElement>(
     ".header-actions > .admin-access",
   )!;
   assert.equal(admin.getAttribute("href"), "/login");
-  assert.equal(admin.previousElementSibling?.getAttribute("href"), "#acceso");
+  assert.equal(admin.parentElement!.children.length, 1);
   assert.equal(admin.getAttribute("aria-label"), "Abrir C panel");
   assert.equal(admin.textContent, "C panel");
   assert.equal(admin.querySelector("svg"), null);
@@ -301,10 +311,7 @@ test("C panel sits beside sign-in in the navbar and mobile menu while the footer
   assert.equal(mobileAdmin.getAttribute("href"), "/login");
   assert.equal(mobileAdmin.textContent, "C panel");
   assert.equal(mobileAdmin.querySelector("svg"), null);
-  assert.equal(
-    mobileAdmin.previousElementSibling?.getAttribute("href"),
-    "#acceso",
-  );
+  assert.equal(mobileAdmin.parentElement!.children.length, 1);
   const information = doc.querySelector(".public-info-links")!;
   const footer = doc.querySelector("footer.public-footer")!;
   assert.ok(footer.contains(information));
